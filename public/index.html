@@ -2,289 +2,202 @@
 <html lang="es-BO">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pollos Kiky — Dame llopo · Pollo a la leña y broaster en Santa Cruz</title>
-<meta name="description" content="Pollo a la leña y broaster del Tío Kiky. 12 mansiones en Santa Cruz de la Sierra, promos todos los días y pedidos por Kiky WhatsApp 75393168.">
+<meta name="description" content="Pollo a la leña y broaster del Tío Kiky. Armá tu pedido y envialo por WhatsApp, mirá la promo del día y encontrá tu mansión más cerca en Santa Cruz.">
 <meta name="theme-color" content="#2a0f26">
 <meta property="og:title" content="Pollos Kiky — Dame llopo">
-<meta property="og:description" content="Pollo a la leña y broaster en 12 mansiones de Santa Cruz. Pedí por Kiky WhatsApp.">
-<meta property="og:image" content="/img/banner-w1.webp">
+<meta property="og:description" content="Pollo a la leña y broaster en 12 mansiones de Santa Cruz. Armá tu pedido y mandalo por WhatsApp.">
+<meta property="og:image" content="/img/promo/sabor-brutal.webp">
 <meta property="og:type" content="website">
 <link rel="icon" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/Ruina.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/img/food-broaster.webp" as="image">
+<link rel="preload" href="/img/cut/plate-lena.webp" as="image">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Pollos Kiky","servesCuisine":"Pollo a la leña y broaster","telephone":"+591 75393168","address":{"@type":"PostalAddress","addressLocality":"Santa Cruz de la Sierra","addressCountry":"BO"},"sameAs":["https://www.instagram.com/tiokiky/","https://www.facebook.com/polloskiky"],"priceRange":"Bs"}
+{"@context":"https://schema.org","@type":"Restaurant","name":"Pollos Kiky","servesCuisine":"Pollo a la leña y broaster","telephone":"+591 75393168","address":{"@type":"PostalAddress","addressLocality":"Santa Cruz de la Sierra","addressCountry":"BO"},"sameAs":["https://www.instagram.com/tiokiky/","https://www.facebook.com/polloskiky","https://www.tiktok.com/@tiokiky"],"priceRange":"Bs"}
 </script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="tio" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="57" fill="#53284F"/>
+      <circle cx="60" cy="60" r="57" fill="none" stroke="#F9AE00" stroke-width="5"/>
+      <clipPath id="tioClip"><circle cx="60" cy="60" r="54"/></clipPath>
+      <g clip-path="url(#tioClip)">
+        <path d="M14 124c2-22 18-32 46-32s44 10 46 32z" fill="#fff5e2"/>
+        <path d="M48 92l12 14 12-14" fill="#F9AE00"/>
+        <path d="M51 92l9 10 9-10" fill="#53284F"/>
+        <rect x="51" y="80" width="18" height="14" rx="5" fill="#a86b42"/>
+        <ellipse cx="35.5" cy="66" rx="5" ry="6.5" fill="#b9774b"/>
+        <ellipse cx="84.5" cy="66" rx="5" ry="6.5" fill="#b9774b"/>
+        <ellipse cx="60" cy="64" rx="24" ry="26.5" fill="#c98a5b"/>
+        <ellipse cx="47" cy="73" rx="5" ry="3" fill="#e0866c" opacity=".45"/>
+        <ellipse cx="73" cy="73" rx="5" ry="3" fill="#e0866c" opacity=".45"/>
+        <g class="tio-eyes">
+          <ellipse cx="51" cy="62.5" rx="2.6" ry="3.3" fill="#1c0a19"/>
+          <ellipse cx="69" cy="62.5" rx="2.6" ry="3.3" fill="#1c0a19"/>
+          <circle cx="52" cy="61.4" r=".9" fill="#fff"/>
+          <circle cx="70" cy="61.4" r=".9" fill="#fff"/>
+        </g>
+        <path d="M45 56.5l11-1.2" stroke="#2a1520" stroke-width="3" stroke-linecap="round"/>
+        <path class="tio-brow" d="M64 54.5q6-5 12-.5" stroke="#2a1520" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M60 63q-3.5 8 .5 9.5" stroke="#8d5533" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M42 78q8-8 18-3q10-5 18 3q-6 7-18 2q-12 5-18-2z" fill="#2a1520"/>
+        <path d="M55 85.5q6 3 11-2" stroke="#6b2a2a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <g class="tio-hat">
+          <ellipse cx="60" cy="43" rx="47" ry="10" fill="#e3b866"/>
+          <ellipse cx="60" cy="41.5" rx="47" ry="9" fill="#f0cf86"/>
+          <path d="M36 42c1-17 10-25 24-25s23 8 24 25c-8 3-40 3-48 0z" fill="#f4d894"/>
+          <path d="M36.6 36c8 3 38.8 3 46.8 0l.6 6c-8 3-40 3-48 0z" fill="#53284F"/>
+          <path d="M42 27q18-4 36 0M39 33q21-4 42 0M20 41q40 6 80 0M26 46q34 5 68 0" stroke="#c99a4a" stroke-width="1" fill="none" opacity=".7"/>
+          <path d="M57 38.5c-1-2 .5-4 .5-4s.4 1.6 1.4 2.2c0-1.6 1.2-3 1.2-3s.3 1.8 1.4 2.4c.3-1 1.3-1.8 1.3-1.8s-.3 2.3.6 3.4z" fill="#F9AE00"/>
+        </g>
+      </g>
+    </symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+    <symbol id="i-loc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
+  </defs>
+</svg>
+
 <a class="skip" href="#main">Saltar al contenido</a>
 
 <header class="nav" id="top">
-  <a class="brand" href="#top" aria-label="Pollos Kiky, inicio">
-    <span class="mark" aria-hidden="true"></span>
-    <span class="brand-word">Kiky</span>
-  </a>
-  <nav class="nav-links" aria-label="Principal">
-    <a href="#semana">La semana</a>
+  <nav class="pills" aria-label="Principal">
+    <a href="#promos">Promos</a>
     <a href="#menu">Menú</a>
-    <a href="#combos">Combos</a>
     <a href="#mansiones">Mansiones</a>
   </nav>
-  <a class="btn btn-gold nav-cta" href="https://wa.me/59175393168?text=Hola%20T%C3%ADo%20Kiky%2C%20quiero%20pedir%20mi%20llopo%20%F0%9F%8D%97" target="_blank" rel="noopener">
-    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
-    <span>Pedí ya</span>
-  </a>
-  <button class="nav-toggle" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menú">
-    <span></span><span></span>
-  </button>
+  <a class="logo" href="#top" aria-label="Pollos Kiky, inicio"><img src="/img/logo-kiky.webp" alt="" width="64" height="64"></a>
+  <div class="nav-right">
+    <button type="button" class="pill pill-tio" data-open-chat><svg class="ava-sm" aria-hidden="true"><use href="#tio"/></svg><span>Tío Kiky</span></button>
+    <button type="button" class="pill pill-cart" data-open-cart aria-label="Ver pedido"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span class="lbl">Pedido</span><b class="cart-count" data-count>0</b></button>
+  </div>
 </header>
-
-<div class="drawer" id="drawer" hidden>
-  <a href="#semana">La semana</a>
-  <a href="#menu">Menú</a>
-  <a href="#combos">Combos</a>
-  <a href="#mansiones">Mansiones</a>
-  <a href="https://wa.me/59175393168" target="_blank" rel="noopener" class="drawer-wa">Kiky WhatsApp · 75393168</a>
-</div>
 
 <main id="main">
 
-<!-- HERO -->
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <h1 id="hero-title" class="display">
-        <span class="line"><span>Dame</span></span>
-        <span class="line"><span class="gold">llopo</span></span>
-      </h1>
-      <p class="lede">Pollo a la leña y broaster del Tío Kiky: crujiente por fuera, jugoso por dentro y con full sabor cruceño. Doce mansiones en Santa Cruz y tu pedido a un mensaje.</p>
-      <div class="hero-actions">
-        <a class="btn btn-gold btn-lg" href="https://wa.me/59175393168?text=Hola%20T%C3%ADo%20Kiky%2C%20quiero%20pedir%20mi%20llopo%20%F0%9F%8D%97" target="_blank" rel="noopener">Pedí por WhatsApp</a>
-        <a class="btn btn-ghost btn-lg" href="#semana">Ver la promo de hoy</a>
-      </div>
-      <ul class="hero-facts">
-        <li><strong>Leña</strong> o <strong>broaster</strong>, vos elegís</li>
-        <li><strong>12</strong> mansiones en Santa Cruz</li>
-        <li>De <strong>10:00</strong> a medianoche</li>
-      </ul>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-flames" aria-hidden="true"></div>
+  <h1 id="hero-title" class="mega" aria-label="Dame llopo">
+    <span class="mega-row" aria-hidden="true"><span class="ch">D</span><span class="ch">a</span><span class="ch">m</span><span class="ch">e</span></span>
+    <span class="mega-row gold" aria-hidden="true"><span class="ch">L</span><span class="ch">l</span><span class="ch">o</span><span class="ch">p</span><span class="ch">o</span></span>
+  </h1>
+  <div class="float-stage" aria-hidden="true">
+    <img class="fl fl-plate" data-depth="0.25" src="/img/cut/plate-lena.webp" alt="" width="820" height="451">
+    <img class="fl fl-drum" data-depth="0.9" src="/img/cut/drum-l.webp" alt="" width="553" height="863">
+    <img class="fl fl-cruky" data-depth="0.55" src="/img/cut/cruky.webp" alt="" width="620" height="543">
+    <img class="fl fl-coca" data-depth="1.2" src="/img/cut/coca.webp" alt="" width="276" height="439">
+    <img class="fl fl-brownie" data-depth="0.7" src="/img/cut/brownie.webp" alt="" width="716" height="401">
+    <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span><span class="spark s5"></span>
+  </div>
+  <div class="hero-foot">
+    <p class="hero-lede">Pollo a la leña y broaster del Tío Kiky. Crujiente por fuera, jugoso por dentro, con full sabor cruceño en <strong>12 mansiones</strong> de Santa Cruz.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold btn-lg" href="#menu">Armar mi pedido <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button type="button" class="btn btn-ghost btn-lg" data-open-chat>Preguntale al Tío</button>
     </div>
-    <div class="hero-visual">
-      <figure class="arch">
-        <img src="/img/food-broaster.webp" alt="Cuarto broaster crujiente con arroz, papas fritas y plátano frito" width="1000" height="490">
-      </figure>
-      <a class="badge" href="https://wa.me/59175393168" target="_blank" rel="noopener" aria-label="Pedí tu llopo por Kiky WhatsApp">
-        <svg viewBox="0 0 200 200" aria-hidden="true">
-          <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-          <text><textPath href="#circ">Pedí tu llopo · Kiky WhatsApp · 75393168 ·</textPath></text>
-        </svg>
-        <span class="badge-mark" aria-hidden="true"></span>
-      </a>
-      <div class="price-tag" aria-label="Miércoles de Kiky: cuarto broaster a 25 bolivianos">
-        <span class="pt-day">Miércoles de Kiky</span>
-        <span class="pt-num"><b>25</b> Bs</span><span class="pt-sub">cuarto broaster</span>
-      </div>
+  </div>
+  <a class="badge" href="#menu" aria-label="Ir al menú para pedir">
+    <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#circ">Pedí tu llopo · Kiky WhatsApp · 75393168 ·</textPath></text></svg>
+    <img src="/img/kiky-mark.png" alt="" width="125" height="250">
+  </a>
+</section>
+
+<div class="tickers" aria-hidden="true">
+  <div class="ticker t1"><div class="track"></div></div>
+  <div class="ticker t2"><div class="track"></div></div>
+</div>
+
+<section class="story" id="sabor" aria-labelledby="story-title">
+  <div class="story-sticky">
+    <div class="story-ring" aria-hidden="true"></div>
+    <div class="story-plate" aria-hidden="true">
+      <img class="sp sp-lena on" src="/img/cut/plate-lena.webp" alt="" width="820" height="451" loading="lazy">
+      <img class="sp sp-broaster" src="/img/cut/plate-broaster.webp" alt="" width="812" height="503" loading="lazy">
     </div>
+    <h2 id="story-title" class="story-title"><span>Apostale al</span> sabor brutal</h2>
+    <ol class="story-steps">
+      <li class="on"><b>A la leña</b><span>Fuego de verdad. Piel dorada, ahumadita, de la que se pelea en la mesa.</span></li>
+      <li><b>Broaster</b><span>Frito a presión: cruje al morder y por dentro sigue jugoso.</span></li>
+      <li><b>Guarnición completa</b><span>Arroz graneado, papas fritas y plátano. Como manda la ley camba.</span></li>
+    </ol>
+    <div class="story-progress" aria-hidden="true"><i></i></div>
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee-clip"><div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Pollotón navideño</span><i></i><span>Miércoles de Kiky</span><i></i><span>Viernes triple presa</span><i></i><span>Mega achetau pa' toda la family</span><i></i><span>Dame llopooo</span><i></i>
-    <span>Pollotón navideño</span><i></i><span>Miércoles de Kiky</span><i></i><span>Viernes triple presa</span><i></i><span>Mega achetau pa' toda la family</span><i></i><span>Dame llopooo</span><i></i>
+<section class="promos" id="promos" aria-labelledby="promos-title">
+  <div class="wrap promos-head">
+    <h2 id="promos-title" class="h2">Cada día tiene<br>su <span class="gold">llopo</span></h2>
+    <p class="muted" id="todayLine">La promo cambia según el día.</p>
   </div>
-</div></div>
-
-<!-- LA SEMANA -->
-<section class="week" id="semana" aria-labelledby="week-title">
-  <div class="wrap">
-    <div class="week-head">
-      <h2 id="week-title" class="h2">Cada día tiene<br>su <span class="gold">llopo</span></h2>
-      <p class="week-note">La promo cambia según el día. Abrimos en la de hoy; tocá otro día para planear el antojo de la semana.</p>
-    </div>
-    <div class="days" role="tablist" aria-label="Promos por día">
-      <button role="tab" id="t-lv" aria-controls="p-lv" data-days="1,2,3,4,5">Lu–Vie</button>
-      <button role="tab" id="t-ma" aria-controls="p-ma" data-days="2">Mar</button>
-      <button role="tab" id="t-mi" aria-controls="p-mi" data-days="3">Mié</button>
-      <button role="tab" id="t-ju" aria-controls="p-ju" data-days="4">Jue</button>
-      <button role="tab" id="t-vi" aria-controls="p-vi" data-days="5">Vie</button>
-      <button role="tab" id="t-sd" aria-controls="p-sd" data-days="6,0">Sáb–Dom</button>
-    </div>
-
-    <div class="panels">
-      <article class="panel" role="tabpanel" id="p-lv" aria-labelledby="t-lv">
-        <img class="poster" src="/img/day-lu.webp" alt="Afiche Lunes a Viernes: Pariente, 2 Ecos a 32 bolis" loading="lazy" width="720" height="1280">
-        <div class="panel-copy">
-          <p class="panel-day">Lunes a viernes</p>
-          <h3 class="h3">Pariente · 2 Ecos</h3>
-          <p class="price"><span>32</span> Bs</p>
-          <p>Dos económicos, leña o broasted, para vos y tu pariente. El almuerzo de oficina que sí se disfruta.</p>
-          <p class="fine">Elección de presa sujeta a stock.</p>
-        </div>
-      </article>
-      <article class="panel" role="tabpanel" id="p-ma" aria-labelledby="t-ma" hidden>
-        <img class="poster" src="/img/day-mar.webp" alt="Afiche Martes Tocuar Broasted a 20 bolis" loading="lazy" width="720" height="1280">
-        <div class="panel-copy">
-          <p class="panel-day">Martes</p>
-          <h3 class="h3">Martes Tocuar Broasted</h3>
-          <p class="price"><span>20</span> Bs</p>
-          <p>Tu tocuar broasted crocante con arroz, papas y plátano. Martes, mesa y llopo.</p>
-          <p class="fine">Disponible solo en sucursales.</p>
-        </div>
-      </article>
-      <article class="panel" role="tabpanel" id="p-mi" aria-labelledby="t-mi" hidden>
-        <img class="poster" src="/img/day-mier.webp" alt="Afiche Miércoles: Sangüi Cruky 2 por 22 bolis" loading="lazy" width="720" height="1280">
-        <div class="panel-copy">
-          <p class="panel-day">Miércoles de Kiky</p>
-          <h3 class="h3">Cuarto broaster</h3>
-          <p class="price"><span>25</span> Bs</p>
-          <p>Que el dólar y el diésel se pongan de acuerdo: nosotros ya quedamos en 25. Y si sos de sangüi, <strong>Sangüi Cruky 2×22 Bs</strong> — no es solo achetarse, es hacerlo con estilo.</p>
-          <p class="fine">Sangüi hasta agotar stock.</p>
-        </div>
-      </article>
-      <article class="panel" role="tabpanel" id="p-ju" aria-labelledby="t-ju" hidden>
-        <img class="poster wide" src="/img/combo-mila.webp" alt="Banner Jueves de Mila clásica y napolitana, 2 por 50 bolis" loading="lazy" width="1600" height="500">
-        <div class="panel-copy">
-          <p class="panel-day">Jueves</p>
-          <h3 class="h3">Jueves de Mila</h3>
-          <p class="price"><span>2×50</span> Bs</p>
-          <p>Milanesa clásica o napolitana, dos por cincuenta. Para compartir… o no.</p>
-          <p class="fine">Disponible solo en sucursales.</p>
-        </div>
-      </article>
-      <article class="panel" role="tabpanel" id="p-vi" aria-labelledby="t-vi" hidden>
-        <img class="poster" src="/img/day-vid.webp" alt="Afiche Impelable Viernes: 2 tocuar a la leña por 35 bolis" loading="lazy" width="720" height="1280">
-        <div class="panel-copy">
-          <p class="panel-day">Viernes</p>
-          <h3 class="h3">Impelable Viernes</h3>
-          <p class="price"><span>35</span> Bs</p>
-          <p>Dos tocuar a la leña con delivery sin costo por PedidosYa. En sucursal, tu cuarto viene con <strong>triple presa</strong>: no te conformés con dos.</p>
-          <p class="fine">Cuarto pecho + pierna.</p>
-        </div>
-      </article>
-      <article class="panel" role="tabpanel" id="p-sd" aria-labelledby="t-sd" hidden>
-        <img class="poster" src="/img/day-sab.webp" alt="Afiche Sábado y Domingo: Mega Achetau a 104 bolis" loading="lazy" width="720" height="1280">
-        <div class="panel-copy">
-          <p class="panel-day">Sábado y domingo</p>
-          <h3 class="h3">Mega Achetau</h3>
-          <p class="price"><span>104</span> Bs</p>
-          <p>Pa' toda la family: 2 tocuars (pecho y pierna), 2 ecos, 2 postres (brownie o tres leches) y soda de 2 litros. El finde se resuelve solo.</p>
-          <p class="fine">Postres sujetos a disponibilidad.</p>
-        </div>
-      </article>
-    </div>
-    <p class="disclaimer">Precios en bolivianos. Las promos pueden cambiar: confirmá la del día por Kiky WhatsApp o en <a href="https://www.instagram.com/tiokiky/" target="_blank" rel="noopener">@tiokiky</a>.</p>
-  </div>
+  <div class="days" role="tablist" aria-label="Promos por día" id="days"></div>
+  <div class="wrap promo-stage" id="promoStage" aria-live="polite"></div>
 </section>
 
-<!-- MENU -->
 <section class="menu" id="menu" aria-labelledby="menu-title">
-  <div class="wrap menu-grid">
-    <div class="menu-stage" aria-hidden="true">
-      <img data-k="lena" src="/img/food-lena.webp" alt="" class="on" width="1000" height="472" loading="lazy">
-      <img data-k="broaster" src="/img/food-broaster.webp" alt="" width="1000" height="490" loading="lazy">
-      <img data-k="eco" src="/img/food-pariente.webp" alt="" width="1000" height="426" loading="lazy">
-      <img data-k="sangui" src="/img/food-sangui.webp" alt="" width="610" height="450" loading="lazy">
-      <img data-k="achetau" src="/img/food-achetau.webp" alt="" width="680" height="430" loading="lazy">
-      <img data-k="ecos" src="/img/food-ecos.webp" alt="" width="820" height="410" loading="lazy">
-      <div class="stage-frame"></div>
-    </div>
-    <div class="menu-list">
-      <h2 id="menu-title" class="h2">Lo que <span class="gold">manda</span></h2>
-      <ul>
-        <li data-k="lena"><button type="button"><span class="mi-name">Cuarto a la leña</span><span class="mi-desc">Dorado al fuego de leña, piel tostadita y ahumada. Con arroz, papas y plátano.</span></button></li>
-        <li data-k="broaster"><button type="button"><span class="mi-name">Cuarto broaster</span><span class="mi-desc">Nuestra receta crocante, frita a presión para que cruja y quede jugosa.</span></button></li>
-        <li data-k="eco"><button type="button"><span class="mi-name">Eco</span><span class="mi-desc">El económico de todos los días: tu presa leña o broaster con guarnición completa.</span></button></li>
-        <li data-k="sangui"><button type="button"><span class="mi-name">Sangüi Cruky</span><span class="mi-desc">Pechuga crispy, queso derretido y pepinillo en pan brioche dorado.</span></button></li>
-        <li data-k="ecos"><button type="button"><span class="mi-name">Pariente</span><span class="mi-desc">Dos ecos para dos. Porque el llopo se comparte (a veces).</span></button></li>
-        <li data-k="achetau"><button type="button"><span class="mi-name">Mega Achetau</span><span class="mi-desc">El combo grande del finde, con postres y soda de 2 litros.</span></button></li>
-      </ul>
-      <a class="btn btn-plum btn-lg" href="https://kiky.ventayentrega.com/" target="_blank" rel="noopener">Ver carta completa y pedir</a>
-    </div>
+  <div class="wrap menu-head">
+    <h2 id="menu-title" class="h2">Armá tu <span class="gold">pedido</span></h2>
+    <p class="muted">Elegí, agregá y mandalo directo a Kiky WhatsApp. Sin apps, sin vueltas.</p>
   </div>
+  <div class="cat-bar" id="catBar" aria-label="Categorías del menú"></div>
+  <div class="wrap grid" id="grid"></div>
+  <p class="wrap note">Los productos sin precio se confirman por WhatsApp al recibir tu pedido. Precios en bolivianos, sujetos a cambio.</p>
 </section>
 
-<!-- COMBOS -->
-<section class="combos" id="combos" aria-labelledby="combos-title">
-  <div class="wrap combos-head">
-    <h2 id="combos-title" class="h2">Combos pa'<br><span class="gold">la family</span></h2>
-    <div class="combo-ctrl">
-      <button type="button" class="round" data-dir="-1" aria-label="Combo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" class="round" data-dir="1" aria-label="Combo siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-  </div>
-  <div class="rail" tabindex="0" aria-label="Combos, desliza horizontalmente">
-    <figure class="slide">
-      <img src="/img/banner-w1.webp" alt="Combo Familiar: 2 cuartos, 2 económicos y soda de 2 litros por 109 bolis, de lunes a domingo en todas las mansiones" loading="lazy" width="1600" height="838">
-      <figcaption><strong>Combo Familiar · 109 Bs</strong> 2 cuartos + 2 económicos + soda de 2 L. Lunes a domingo en todas mis mansiones.</figcaption>
-    </figure>
-    <figure class="slide">
-      <img src="/img/banner-w2.webp" alt="Combo Tradición: 2 cuartos leña, 2 sodas y 2 postres por 85 bolis" loading="lazy" width="1600" height="838">
-      <figcaption><strong>Combo Tradición · 85 Bs</strong> 2 cuartos leña, 2 sodas de 300 ml y 2 postres. Pierna y pecho.</figcaption>
-    </figure>
-    <figure class="slide">
-      <img src="/img/banner-w3.webp" alt="Cuarto Tradición leña o broaster por 24 bolis, solo por Kiky WhatsApp" loading="lazy" width="1600" height="838">
-      <figcaption><strong>Cuarto Tradición · 24 Bs</strong> Leña o broaster, exclusivo de Kiky WhatsApp.</figcaption>
-    </figure>
-    <figure class="slide">
-      <img src="/img/martes-wide.webp" alt="Martes Tocuar Broasted a 20 bolis, disponible solo en sucursales" loading="lazy" width="1600" height="500">
-      <figcaption><strong>Martes Tocuar · 20 Bs</strong> Broasted, solo en sucursales.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- GLOSARIO -->
-<section class="talk" aria-labelledby="talk-title">
-  <div class="wrap">
-    <h2 id="talk-title" class="h2">Hablá <span class="gold">Kiky</span></h2>
-    <p class="talk-lede">Pa' pedir como sobrino de la casa.</p>
-    <dl class="glossary">
-      <div><dt>Llopo</dt><dd>Pollo, al revés y con más cariño.</dd></div>
-      <div><dt>Tocuar</dt><dd>Cuarto. Pecho o pierna, vos sabés.</dd></div>
-      <div><dt>Eco</dt><dd>El económico: presa con guarnición completa.</dd></div>
-      <div><dt>Mansión</dt><dd>Cualquiera de nuestras 12 sucursales.</dd></div>
-      <div><dt>Bolis</dt><dd>Bolivianos. Los que te ahorrás en promo.</dd></div>
-      <div><dt>Sobrin@</dt><dd>Vos, cliente del Tío Kiky.</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- MANSIONES -->
-<section class="places" id="mansiones" aria-labelledby="places-title">
-  <div class="wrap">
-    <div class="places-head">
-      <h2 id="places-title" class="h2">Encontrá tu<br><span class="gold">mansión</span></h2>
-      <div class="places-tools">
-        <label class="search">
-          <span class="sr">Buscar sucursal por nombre o avenida</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-          <input type="search" id="q" placeholder="Buscá por zona o avenida" autocomplete="off">
-        </label>
-        <label class="toggle"><input type="checkbox" id="openNow"> <span>Abierto ahora</span></label>
-      </div>
-    </div>
-    <p class="clock" id="clock" aria-live="polite"></p>
-    <ul class="place-list" id="places"></ul>
-    <p class="empty" id="empty" hidden>No encontramos una mansión con ese nombre. Probá con la avenida o el anillo.</p>
-  </div>
-</section>
-
-<!-- WHATSAPP CTA -->
-<section class="cta" aria-labelledby="cta-title">
-  <div class="cta-bg" aria-hidden="true"></div>
-  <div class="wrap cta-inner">
+<section class="kids" aria-labelledby="kids-title">
+  <div class="wrap kids-inner">
+    <img class="kids-img" src="/img/promo/kids-party.webp" alt="Kids Party en Kiky: pinta caritas y coloreables los sábados y domingos" loading="lazy" width="1600" height="500">
     <div>
-      <h2 id="cta-title" class="display-md">No la pensés tanto, <span class="gold">adulau</span></h2>
-      <p class="lede">Pedí tu llopo al <strong>75393168</strong> y te lo llevamos. Para atención y reclamos también estamos a un mensaje.</p>
-      <div class="hero-actions">
-        <a class="btn btn-gold btn-lg" href="https://wa.me/59175393168?text=Hola%20T%C3%ADo%20Kiky%2C%20quiero%20pedir%20mi%20llopo%20%F0%9F%8D%97" target="_blank" rel="noopener">Abrir Kiky WhatsApp</a>
-        <a class="btn btn-ghost btn-lg" href="https://wa.link/9n8qly" target="_blank" rel="noopener">Atención y reclamos</a>
+      <h2 id="kids-title" class="h2">Kids <span class="gold">Party</span></h2>
+      <p>Sábados y domingos de <strong>12:30 a 14:30</strong> y de <strong>19:00 a 21:00</strong>: pinta caritas y coloreables mientras vos te achetás tranquilo. En Av. Banzer, Santos Dumont, Grigotá, Trompillo y Los Cusis.</p>
+    </div>
+  </div>
+</section>
+
+<section class="places" id="mansiones" aria-labelledby="places-title">
+  <div class="wrap places-head">
+    <h2 id="places-title" class="h2">Encontrá tu <span class="gold">mansión</span></h2>
+    <div class="places-tools">
+      <button type="button" class="btn btn-plum" id="locate"><svg class="ico" aria-hidden="true"><use href="#i-loc"/></svg> Usar mi ubicación</button>
+      <label class="toggle"><input type="checkbox" id="openNow"> <span>Abierto ahora</span></label>
+    </div>
+  </div>
+  <p class="wrap muted" id="locMsg" aria-live="polite"></p>
+  <div class="wrap places-grid">
+    <div class="map" id="map" role="region" aria-label="Mapa de mansiones Kiky"></div>
+    <ul class="place-list" id="places"></ul>
+  </div>
+</section>
+
+<section class="tio" aria-labelledby="tio-title">
+  <div class="wrap tio-inner">
+    <div class="tio-ava-wrap">
+      <svg class="tio-ava" role="img" aria-label="Tío Kiky"><use href="#tio"/></svg>
+      <span class="bubble b1">¿Y vos qué vas a pedir?</span>
+      <span class="bubble b2">Pierna, obvio.</span>
+    </div>
+    <div>
+      <h2 id="tio-title" class="display-md">Conocé al <span class="gold">Tío Kiky</span></h2>
+      <p class="lede">Nuestro recepcionista con inteligencia artificial y cero filtro. Sabe del menú, las promos y qué mansión está abierta. La paciencia, eso sí, la dejó en el horno.</p>
+      <div class="chips">
+        <button type="button" data-ask="¿Qué promo hay hoy?">¿Qué promo hay hoy?</button>
+        <button type="button" data-ask="¿Cuál mansión está abierta ahora?">¿Qué mansión está abierta?</button>
+        <button type="button" data-ask="Recomendame algo para 4 personas">Algo para 4 personas</button>
       </div>
     </div>
-    <img class="cta-phone" src="/img/banner-w4.webp" alt="Repartidor Kiky en moto saliendo del teléfono, con el número de Kiky WhatsApp 75393168" loading="lazy" width="1600" height="838">
   </div>
 </section>
 
@@ -293,36 +206,134 @@
 <footer class="foot">
   <div class="wrap foot-inner">
     <div class="foot-brand">
-      <span class="mark big" aria-hidden="true"></span>
-      <p class="foot-word">Kiky</p>
-      <p>Pollo a la leña y broaster · Santa Cruz de la Sierra, Bolivia</p>
+      <img src="/img/logo-kiky.webp" alt="Pollos Kiky" width="96" height="96" loading="lazy">
+      <p>Pollo a la leña y broaster<br>Santa Cruz de la Sierra, Bolivia</p>
     </div>
     <div class="foot-cols">
-      <div>
-        <h3>Pedí</h3>
-        <a href="https://wa.me/59175393168" target="_blank" rel="noopener">Kiky WhatsApp</a>
-        <a href="https://kiky.ventayentrega.com/" target="_blank" rel="noopener">Pedido online</a>
-        <a href="https://polloskiky.com/aj2.pdf" target="_blank" rel="noopener">Promoción AJ</a>
-      </div>
-      <div>
-        <h3>Seguinos</h3>
-        <a href="https://www.instagram.com/tiokiky/" target="_blank" rel="noopener">Instagram @tiokiky</a>
-        <a href="https://www.facebook.com/polloskiky" target="_blank" rel="noopener">Facebook</a>
-      </div>
-      <div>
-        <h3>Ayuda</h3>
-        <a href="https://wa.link/9n8qly" target="_blank" rel="noopener">Atención y reclamos</a>
-        <a href="#mansiones">Sucursales y horarios</a>
-      </div>
+      <div><h3>Pedí</h3><a href="https://wa.me/59175393168" target="_blank" rel="noopener">Kiky WhatsApp 75393168</a><a href="https://kiky.ventayentrega.com/" target="_blank" rel="noopener">Pedido online</a></div>
+      <div><h3>Seguinos</h3><a href="https://www.instagram.com/tiokiky/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@tiokiky" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/polloskiky" target="_blank" rel="noopener">Facebook</a></div>
+      <div><h3>Ayuda</h3><a href="https://wa.link/9n8qly" target="_blank" rel="noopener">Atención y reclamos</a><a href="#mansiones">Sucursales y horarios</a></div>
     </div>
   </div>
   <p class="wrap legal">© <span id="yr"></span> Pollos Kiky. Precios y promociones sujetos a cambio y disponibilidad.</p>
 </footer>
 
-<a class="fab" href="https://wa.me/59175393168?text=Hola%20T%C3%ADo%20Kiky%2C%20quiero%20pedir%20mi%20llopo%20%F0%9F%8D%97" target="_blank" rel="noopener" aria-label="Pedir por Kiky WhatsApp">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
-</a>
+<div class="dock">
+  <button type="button" class="dock-cart" data-open-cart aria-label="Ver pedido"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span data-total>Tu pedido</span><b class="cart-count" data-count>0</b></button>
+  <button type="button" class="dock-tio" data-open-chat aria-label="Hablar con el Tío Kiky">
+    <span class="dock-hint">¿Qué vas a pedir, sobrino?</span>
+    <svg class="ava" aria-hidden="true"><use href="#tio"/></svg>
+  </button>
+</div>
 
-<script src="/app.js" defer></script>
+<dialog class="sheet" id="optSheet" aria-labelledby="optTitle">
+  <form method="dialog" class="sheet-in" id="optForm">
+    <button class="x" value="cancel" aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="opt-hero" id="optHero"></div>
+    <h3 id="optTitle" class="h3"></h3>
+    <p class="muted" id="optDesc"></p>
+    <div id="optFields"></div>
+    <div class="opt-row">
+      <div class="qty" role="group" aria-label="Cantidad">
+        <button type="button" data-q="-1" aria-label="Menos"><svg aria-hidden="true"><use href="#i-minus"/></svg></button>
+        <output id="optQty">1</output>
+        <button type="button" data-q="1" aria-label="Más"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+      </div>
+      <button class="btn btn-gold btn-lg grow" value="add" id="optAdd">Agregar</button>
+    </div>
+  </form>
+</dialog>
+
+<aside class="drawer" id="cart" aria-hidden="true" inert>
+  <div class="drawer-scrim" data-close-cart></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <header class="drawer-head">
+      <button type="button" class="icon-btn" id="stepBack" aria-label="Volver" hidden><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+      <h2 id="cartTitle">Tu pedido</h2>
+      <button type="button" class="icon-btn" data-close-cart aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </header>
+    <ol class="steps" aria-label="Pasos del pedido">
+      <li class="on">Pedido</li><li>Entrega</li><li>Datos</li><li>Enviar</li>
+    </ol>
+    <div class="drawer-body">
+      <section class="step" data-panel="0">
+        <ul class="lines" id="lines"></ul>
+        <div class="empty-cart" id="emptyCart">
+          <svg class="ava" aria-hidden="true"><use href="#tio"/></svg>
+          <p><strong>¿Pedido vacío?</strong> Ni el Tío Kiky come tan poco. Agregá algo del menú.</p>
+          <a class="btn btn-plum" href="#menu" data-close-cart>Ver menú</a>
+        </div>
+        <div class="upsell" id="upsell"></div>
+      </section>
+      <section class="step" data-panel="1" hidden>
+        <fieldset class="seg">
+          <legend>¿Cómo lo querés?</legend>
+          <label><input type="radio" name="mode" value="delivery" checked><span>Delivery</span></label>
+          <label><input type="radio" name="mode" value="pickup"><span>Recojo en mansión</span></label>
+        </fieldset>
+        <label class="field"><span>Mansión</span><select id="fBranch"></select></label>
+        <button type="button" class="link-btn" id="nearest"><svg class="ico" aria-hidden="true"><use href="#i-loc"/></svg> Elegir la más cerca de mí</button>
+        <div id="deliveryFields">
+          <label class="field"><span>Dirección</span><input id="fAddr" autocomplete="street-address" placeholder="Barrio, calle, número, anillo"></label>
+          <label class="field"><span>Referencia</span><input id="fRef" placeholder="Casa verde, portón negro, frente al surtidor…"></label>
+          <button type="button" class="link-btn" id="shareLoc"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> Adjuntar mi ubicación GPS</button>
+        </div>
+        <p class="muted small" id="gpsMsg" aria-live="polite"></p>
+        <label class="field"><span>¿Para cuándo?</span>
+          <select id="fWhen"><option>Lo antes posible</option><option>En 30 minutos</option><option>En 1 hora</option><option>Para el almuerzo (12:00–13:00)</option><option>Para la cena (19:00–20:00)</option></select>
+        </label>
+        <p class="err" id="err1" role="alert"></p>
+      </section>
+      <section class="step" data-panel="2" hidden>
+        <label class="field"><span>Tu nombre</span><input id="fName" autocomplete="name" placeholder="¿Cómo te decimos?"></label>
+        <label class="field"><span>Celular (opcional)</span><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="7xxxxxxx"></label>
+        <fieldset class="seg">
+          <legend>Pago</legend>
+          <label><input type="radio" name="pay" value="Efectivo" checked><span>Efectivo</span></label>
+          <label><input type="radio" name="pay" value="QR"><span>QR</span></label>
+        </fieldset>
+        <label class="field"><span>Nota para la cocina</span><textarea id="fNote" rows="2" placeholder="Sin cebolla, extra llajua, cambio de 200…"></textarea></label>
+        <p class="err" id="err2" role="alert"></p>
+      </section>
+      <section class="step" data-panel="3" hidden>
+        <p class="muted">Así le va a llegar tu pedido al Tío por WhatsApp:</p>
+        <pre class="preview" id="preview"></pre>
+      </section>
+    </div>
+    <footer class="drawer-foot">
+      <div class="totals"><span>Total referencial</span><strong id="total">0 Bs</strong></div>
+      <p class="muted small" id="totalNote"></p>
+      <button type="button" class="btn btn-gold btn-lg wide" id="next">Continuar</button>
+    </footer>
+  </div>
+</aside>
+
+<aside class="chat" id="chat" aria-hidden="true" inert>
+  <div class="chat-panel" role="dialog" aria-labelledby="chatTitle">
+    <header class="chat-head">
+      <svg class="ava" aria-hidden="true"><use href="#tio"/></svg>
+      <div><h2 id="chatTitle">Tío Kiky</h2><p class="status"><i></i> En línea · responde con IA</p></div>
+      <button type="button" class="icon-btn" id="chatClose" aria-label="Cerrar chat"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </header>
+    <div class="chat-log" id="chatLog" aria-live="polite"></div>
+    <div class="chat-chips" id="chatChips">
+      <button type="button" data-ask="¿Qué promo hay hoy?">Promo de hoy</button>
+      <button type="button" data-ask="¿Cuál mansión está abierta ahora?">Mansiones abiertas</button>
+      <button type="button" data-ask="¿Qué me recomendás?">¿Qué me recomendás?</button>
+      <button type="button" data-ask="¿Tienen Kids Party?">Kids Party</button>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <label class="sr" for="chatInput">Escribile al Tío Kiky</label>
+      <input id="chatInput" autocomplete="off" maxlength="500" placeholder="Preguntale lo que quieras…">
+      <button type="submit" aria-label="Enviar"><svg aria-hidden="true"><use href="#i-send"/></svg></button>
+    </form>
+    <p class="chat-legal">Respuestas generadas por IA. Confirmá precios por WhatsApp.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin defer></script>
+<script type="module" src="/app.js"></script>
 </body>
 </html>
